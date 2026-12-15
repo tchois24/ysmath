@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>양산수학체험센터 자유관람체험 등록부</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label.title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .required {
+      color: var(--danger);
+      margin-left: 4px;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.85rem;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* 빠른 지역 선택 버튼 */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quick-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 구분 & 동의 선택 버튼 그리드 */
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .consent-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: #fff;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .privacy-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .submit-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* 완료 화면 */
+    .success-screen {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .success-screen h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .success-screen p {
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .reset-btn {
+      padding: 12px 24px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>양산수학체험센터</h1>
+      <p>자유관람체험 등록부</p>
+    </div>
+
+    <form id="registryForm">
+      <!-- 1. 지역 -->
+      <div class="form-group">
+        <label class="title" for="region">1. 지역<span class="required">*</span></label>
+        <input type="text" id="region" name="region" placeholder="거주 지역을 입력하세요 (예: 양산, 부산)" required />
+        <div class="quick-chips">
+          <button type="button" class="quick-chip" onclick="setRegion('양산')">양산</button>
+          <button type="button" class="quick-chip" onclick="setRegion('부산')">부산</button>
+          <button type="button" class="quick-chip" onclick="setRegion('김해')">김해</button>
+          <button type="button" class="quick-chip" onclick="setRegion('창원')">창원</button>
+          <button type="button" class="quick-chip" onclick="setRegion('울산')">울산</button>
+        </div>
+      </div>
+
+      <!-- 2. 구분 -->
+      <div class="form-group">
+        <label class="title">2. 구분<span class="required">*</span></label>
+        <div class="radio-grid">
+          <div class="radio-option">
+            <input type="radio" id="cat1" name="category" value="유치원생" required />
+            <label for="cat1">유치원생</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat2" name="category" value="초등학생" />
+            <label for="cat2">초등학생</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat3" name="category" value="중학생" />
+            <label for="cat3">중학생</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat4" name="category" value="고등학생" />
+            <label for="cat4">고등학생</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat5" name="category" value="학부모" />
+            <label for="cat5">학부모</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat6" name="category" value="교원" />
+            <label for="cat6">교원</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="cat7" name="category" value="일반" />
+            <label for="cat7">일반</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 이름 -->
+      <div class="form-group">
+        <label class="title" for="name">3. 이름<span class="required">*</span></label>
+        <input type="text" id="name" name="name" placeholder="성함을 입력하세요" required />
+      </div>
+
+      <!-- 4. 개인정보이용동의 -->
+      <div class="form-group">
+        <label class="title">4. 개인정보 이용 동의<span class="required">*</span></label>
+        <div class="privacy-box">
+          • <strong>수집 항목:</strong> 지역, 구분, 이름<br />
+          • <strong>이용 목적:</strong> 양산수학체험센터 자유관람 방문객 통계 및 운영 관리<br />
+          • <strong>보유 기간:</strong> 체험센터 운영 통계 작성 완료 시까지 (목적 달성 후 파기)
+        </div>
+        <div class="consent-grid">
+          <div class="radio-option">
+            <input type="radio" id="consentO" name="consent" value="O" required />
+            <label for="consentO">O (동의함)</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="consentX" name="consent" value="X" />
+            <label for="consentX">X (동의하지 않음)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 관람후기 -->
+      <div class="form-group">
+        <label class="title" for="review">5. 관람후기<span class="optional">(선택사항)</span></label>
+        <textarea id="review" name="review" placeholder="체험 소감이나 센터에 바라는 점을 자유롭게 적어주세요."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">등록 완료하기</button>
+    </form>
+
+    <!-- 등록 완료 화면 -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h2>등록이 완료되었습니다!</h2>
+      <p>양산수학체험센터에서 즐거운 시간 보내세요.</p>
+      <button type="button" class="reset-btn" onclick="resetForm()">추가 등록하기</button>
+    </div>
+  </div>
+
+  <script>
+    // ★ 1단계에서 복사한 구글 앱스 스크립트 웹 앱 URL을 아래 따옴표 안에 넣어주세요 ★
+    const SCRIPT_URL = '여기에_웹_앱_URL을_붙여넣으세요';
+
+    function setRegion(value) {
+      document.getElementById('region').value = value;
+    }
+
+    const form = document.getElementById('registryForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successScreen = document.getElementById('successScreen');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycby6M9I9YQHlPoeWNuIB9yplNP2DtuopfBiJphkOYJorN-xnp6UguWjhGDlmlfZp8ZDk/exec
+')) {
+        alert('관리자 설정 필요: 코드 내 SCRIPT_URL에 구글 웹 앱 주소를 입력해주세요.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '저장 중입니다...';
+
+      const formData = {
+        region: document.getElementById('region').value.trim(),
+        category: form.querySelector('input[name="category"]:checked').value,
+        name: document.getElementById('name').value.trim(),
+        consent: form.querySelector('input[name="consent"]:checked').value,
+        review: document.getElementById('review').value.trim()
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+        if (result.result === 'success') {
+          form.style.display = 'none';
+          successScreen.style.display = 'block';
+        } else {
+          throw new Error(result.message || '저장 실패');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('등록 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '등록 완료하기';
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      successScreen.style.display = 'none';
+      form.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
